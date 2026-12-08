@@ -16,7 +16,7 @@ const rowLink = (project) =>
   project.links?.[0]?.href ?? `/projects/${project.slug}`;
 
 export default function ProjectsSection() {
-  const [active, setActive] = useState(categories[0].key);
+  const [active, setActive] = useState("software");
   const shown = projects.filter((p) => p.category === active);
 
   return (
