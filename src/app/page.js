@@ -100,8 +100,7 @@ export default function Home() {
                 dates="Oct 2026 — Present"
                 logo="/images/logos/mecka_logo.png"
                 title="Hardware Operations Intern"
-                subtitle="Mecka · Asia"
-                meta={["Quality control", "Hardware testing", "Manufacturing", "Supply chain"]}
+                subtitle="Mecka"
                 link="https://www.mecka.ai/"
               />
             </motion.div>
