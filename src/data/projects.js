@@ -1,6 +1,6 @@
 export const categories = [
-  { key: 'robotics', label: 'Robotics' },
   { key: 'software', label: 'Software' },
+  { key: 'robotics', label: 'Robotics' },
 ];
 
 export const projects = [
