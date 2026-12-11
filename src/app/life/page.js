@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-client";
-import { ArrowLeft, Play, X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import { exchange, intro, quotes } from "@/data/life";
 
 const isVideo = (item) => Boolean(item.src && item.src.endsWith(".mp4"));
@@ -25,62 +25,58 @@ function SectionTitle({ text }) {
   );
 }
 
-function FilmTile({ item, n, total, onOpen }) {
+function FilmTile({ item, n, onOpen }) {
+  const videoRef = useRef(null);
+
+  const preview = (on) => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (on) video.play().catch(() => {});
+    else video.pause();
+  };
+
   return (
     <motion.button
       type="button"
       onClick={onOpen}
+      onMouseEnter={() => preview(true)}
+      onMouseLeave={() => preview(false)}
+      aria-label={`Watch ${item.place}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, delay: (n - 1) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative block aspect-video w-full overflow-hidden text-left md:aspect-auto md:h-full"
+      className="group relative block aspect-video w-full cursor-pointer overflow-hidden text-left md:aspect-auto md:h-full"
     >
       {item.poster ? (
         <img
           src={item.poster}
-          alt={item.place}
+          alt=""
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-[1200ms] ease-out group-hover:scale-[1.04] group-hover:opacity-100"
+          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-[1200ms] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
         />
       ) : (
         <video
+          ref={videoRef}
           src={`${item.src}#t=0.1`}
           preload="metadata"
           muted
+          loop
           playsInline
-          aria-label={item.place}
-          className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-[1200ms] ease-out group-hover:scale-[1.04] group-hover:opacity-100"
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-[1200ms] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
         />
       )}
 
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10"
+        className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent"
       />
 
-      <div className="relative flex h-full flex-col justify-between p-4 md:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-white/45 tabular-nums">
-            {String(n).padStart(2, "0")}/{String(total).padStart(2, "0")}
-          </span>
-          <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/25 backdrop-blur-sm transition duration-500 group-hover:scale-110 group-hover:border-white/80 group-hover:bg-black/50 md:h-11 md:w-11">
-            <Play size={14} className="ml-0.5 fill-white text-white" />
-          </span>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-medium leading-tight tracking-tight text-white transition-transform duration-500 ease-out group-hover:translate-x-1 md:text-2xl">
-            {item.place}
-          </h3>
-          {item.note && (
-            <p className="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-white/55">
-              {item.note}
-            </p>
-          )}
-        </div>
-      </div>
+      <h3 className="absolute bottom-4 left-4 text-base font-medium tracking-tight text-white md:bottom-5 md:left-5 md:text-lg">
+        {item.place}
+      </h3>
     </motion.button>
   );
 }
@@ -152,18 +148,13 @@ function Lightbox({ items, index, onClose, onStep }) {
           />
         )}
 
-        <div className="mt-4 flex items-baseline justify-between gap-6">
-          <div>
-            <p className="font-serif text-2xl italic text-white">{item.place}</p>
-            {item.note && (
-              <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-white/50">
-                {item.note}
-              </p>
-            )}
-          </div>
-          <p className="flex-shrink-0 text-[11px] uppercase tracking-[0.18em] text-white/40 tabular-nums">
-            {index + 1} / {items.length}
-          </p>
+        <div className="mt-4">
+          <p className="font-serif text-2xl italic text-white">{item.place}</p>
+          {item.note && (
+            <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-white/50">
+              {item.note}
+            </p>
+          )}
         </div>
       </div>
     </motion.div>
@@ -313,7 +304,6 @@ export default function LifePage() {
               key={film.src ?? film.youtube}
               item={film}
               n={i + 1}
-              total={films.length}
               onOpen={() => setOpen(i)}
             />
           ))}
