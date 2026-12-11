@@ -59,7 +59,7 @@ export const quotes = {
       source: "Solitude, 1883",
     },
     {
-      text: "I live with the confidence that if I believe in myself, the money will follow.",
+      text: "That doesn't even enter my consciousness.",
       attribution: "Marty Mauser",
       source: "Marty Supreme",
     },
