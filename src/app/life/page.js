@@ -1,83 +1,52 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import * as motion from "motion/react-client";
-import { ArrowLeft, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { X } from "lucide-react";
+import ThemeToggle from "../components/themeToggle";
 import { exchange, intro, quotes } from "@/data/life";
 
 const isVideo = (item) => Boolean(item.src && item.src.endsWith(".mp4"));
 
-const GRAIN =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E\")";
-
-function SectionTitle({ text }) {
+function SectionHeader({ title, children }) {
   return (
-    <motion.h2
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      className="px-6 font-serif text-[15vw] leading-[0.85] tracking-[-0.03em] md:px-10 md:text-[11vw]"
-      style={{ color: "#ffffff" }}
-    >
-      {text}
-    </motion.h2>
+    <div className="mb-6">
+      <div className="mb-4 h-px w-8 bg-accent" />
+      <h2 className="font-serif text-2xl text-warm-900 md:text-3xl">{title}.</h2>
+      {children}
+    </div>
   );
 }
 
-function FilmTile({ item, n, onOpen }) {
-  const videoRef = useRef(null);
+function Divider() {
+  return <div className="h-px bg-gradient-to-r from-transparent via-warm-200 to-transparent" />;
+}
 
-  const preview = (on) => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (on) video.play().catch(() => {});
-    else video.pause();
-  };
+function FilmTile({ item, onOpen }) {
+  const media = "absolute inset-0 h-full w-full object-cover";
 
   return (
-    <motion.button
+    <button
       type="button"
       onClick={onOpen}
-      onMouseEnter={() => preview(true)}
-      onMouseLeave={() => preview(false)}
       aria-label={`Watch ${item.place}`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay: (n - 1) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative block aspect-video w-full cursor-pointer overflow-hidden text-left md:aspect-auto md:h-full"
+      className="group block w-full cursor-pointer text-left"
     >
-      {item.poster ? (
-        <img
-          src={item.poster}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-[1200ms] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          src={`${item.src}#t=0.1`}
-          preload="metadata"
-          muted
-          loop
-          playsInline
-          aria-hidden
-          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-[1200ms] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
-        />
-      )}
-
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent"
-      />
-
-      <h3 className="absolute bottom-4 left-4 text-base font-medium tracking-tight text-white md:bottom-5 md:left-5 md:text-lg">
-        {item.place}
-      </h3>
-    </motion.button>
+      <div className="relative aspect-video overflow-hidden rounded-xl bg-warm-100 ring-1 ring-warm-200">
+        {item.poster ? (
+          <img src={item.poster} alt="" loading="lazy" decoding="async" className={media} />
+        ) : (
+          <video
+            src={`${item.src}#t=0.1`}
+            preload="metadata"
+            muted
+            playsInline
+            aria-hidden
+            className={media}
+          />
+        )}
+      </div>
+      <p className="mt-2 text-sm text-warm-700 group-hover:text-accent">{item.place}</p>
+    </button>
   );
 }
 
@@ -101,9 +70,7 @@ function Lightbox({ items, index, onClose, onStep }) {
   if (!item) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+    <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-10"
       onClick={onClose}
     >
@@ -111,7 +78,7 @@ function Lightbox({ items, index, onClose, onStep }) {
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-5 top-5 z-10 p-2 text-white/60 transition hover:text-white"
+        className="absolute right-5 top-5 z-10 p-2 text-white/60 hover:text-white"
       >
         <X size={22} />
       </button>
@@ -157,200 +124,96 @@ function Lightbox({ items, index, onClose, onStep }) {
           )}
         </div>
       </div>
-    </motion.div>
-  );
-}
-
-const quoteScale = (text) => {
-  if (text.length < 80) return "text-2xl md:text-4xl";
-  if (text.length < 130) return "text-xl md:text-3xl";
-  return "text-lg md:text-2xl";
-};
-
-function Quote({ quote, i }) {
-  const alignRight = i % 2 === 1;
-
-  return (
-    <motion.figure
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative py-8 md:py-10 ${alignRight ? "md:ml-auto md:text-right" : ""} max-w-2xl`}
-    >
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute -top-2 select-none font-serif text-[6rem] leading-none text-white/[0.06] md:text-[9rem] ${alignRight ? "-right-3 md:-right-8" : "-left-3 md:-left-8"
-          }`}
-      >
-        &ldquo;
-      </span>
-
-      <blockquote
-        className={`relative font-light leading-snug tracking-tight text-white ${quoteScale(
-          quote.text,
-        )}`}
-      >
-        {quote.text}
-      </blockquote>
-
-      {quote.attribution && (
-        <figcaption
-          className={`mt-4 flex items-center gap-3 ${alignRight ? "md:justify-end" : ""}`}
-        >
-          {!alignRight && <span className="h-px w-7 bg-accent/60" />}
-          <span className="text-[11px] uppercase tracking-[0.25em] text-white/55">
-            {quote.attribution}
-            {quote.source && (
-              <span className="text-white/30"> · {quote.source}</span>
-            )}
-          </span>
-          {alignRight && (
-            <span className="hidden h-px w-7 bg-accent/60 md:block" />
-          )}
-        </figcaption>
-      )}
-    </motion.figure>
+    </div>
   );
 }
 
 export default function LifePage() {
   const [open, setOpen] = useState(null);
-
   const films = exchange.films;
 
   const step = useCallback(
-    (d) =>
-      setOpen((i) => (i === null ? i : (i + d + films.length) % films.length)),
+    (d) => setOpen((i) => (i === null ? i : (i + d + films.length) % films.length)),
     [films.length],
   );
 
   return (
-    <div className="min-h-screen bg-[#0a0908] text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 z-[5] opacity-[0.16] mix-blend-screen"
-        style={{ backgroundImage: GRAIN }}
-      />
-
-      <section className="relative flex min-h-[88vh] flex-col justify-between px-6 pb-10 pt-8 md:px-10 md:pb-14">
-        <div className="flex items-center justify-between">
+    <div className="min-h-screen bg-warm-50">
+      <div className="w-full border-b border-warm-200">
+        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
           <a
             href="/"
-            className="group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/45 transition hover:text-white"
+            className="text-sm text-warm-400 hover:text-warm-700"
           >
-            <ArrowLeft
-              size={13}
-              className="transition-transform duration-300 group-hover:-translate-x-0.5"
-            />
-            Kevin He
+            &larr; Kevin He
           </a>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-white/35">
-            {intro.kicker}
-          </span>
+          <ThemeToggle />
         </div>
+      </div>
 
-        <div>
-          <h1 className="font-serif text-[16vw] leading-[0.82] tracking-[-0.03em] text-white md:text-[11vw]">
-            {intro.title.split(" ").map((word, i, words) => (
-              <motion.span
-                key={word}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 1,
-                  delay: i * 0.12,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="block"
-              >
-                {word}
-                {i === words.length - 1 && (
-                  <span className="text-accent">.</span>
-                )}
-              </motion.span>
-            ))}
+      <main className="mx-auto max-w-3xl px-4">
+        <header className="pb-10 pt-16 md:pt-24">
+          <h1 className="font-serif text-4xl tracking-tight text-warm-900 md:text-5xl">
+            {intro.title}
           </h1>
+          <p className="mt-3 text-base text-warm-500 md:text-lg">{intro.kicker}.</p>
+        </header>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="mt-12 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-white/35"
-          >
-            <span className="h-px w-10 bg-white/25" />
-            Scroll
-          </motion.div>
-        </div>
-      </section>
+        <Divider />
 
-      <section className="py-16 md:py-24">
-        <SectionTitle text={exchange.title} />
+        <section className="py-10">
+          <SectionHeader title={exchange.title}>
+            <p className="mt-2 text-sm text-warm-400">{exchange.dates}</p>
+            {exchange.blurb && (
+              <p className="mt-3 max-w-xl leading-relaxed text-warm-600">{exchange.blurb}</p>
+            )}
+          </SectionHeader>
 
-        <div className="mx-auto mb-10 mt-8 max-w-3xl px-6 md:mb-14 md:px-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-accent">
-              {exchange.dates}
-            </p>
-            <p className="max-w-md text-sm leading-relaxed text-white/50">
-              {exchange.blurb}
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-2 px-6 sm:grid-cols-2 md:h-[72vh] md:grid-cols-3 md:grid-rows-2 md:px-10">
-          {films.map((film, i) => (
-            <FilmTile
-              key={film.src ?? film.youtube}
-              item={film}
-              n={i + 1}
-              onOpen={() => setOpen(i)}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-white/10 py-12 md:py-16">
-        <SectionTitle text={quotes.title} />
-
-        <div className="mx-auto mb-6 mt-8 max-w-3xl px-6 md:mb-10 md:px-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-accent">
-            </p>
-            <p className="max-w-md text-sm leading-relaxed text-white/50">
-            </p>
-          </div>
-        </div>
-
-        <div className="mx-auto max-w-4xl px-6 md:px-10">
-          <div className="divide-y divide-white/10">
-            {quotes.items.map((quote, i) => (
-              <Quote key={quote.text} quote={quote} i={i} />
+          <div className="grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 md:grid-cols-3">
+            {films.map((film, i) => (
+              <FilmTile
+                key={film.src ?? film.youtube}
+                item={film}
+                onOpen={() => setOpen(i)}
+              />
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="border-t border-white/10 px-6 py-20 text-center md:px-10 md:py-28">
-        <a
-          href="/"
-          className="group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/45 transition hover:text-white"
-        >
-          <ArrowLeft
-            size={13}
-            className="transition-transform duration-300 group-hover:-translate-x-0.5"
-          />
-          {intro.footer}
-        </a>
-      </footer>
+        <Divider />
+
+        <section className="py-10">
+          <SectionHeader title={quotes.title} />
+
+          <div className="divide-y divide-warm-200/70">
+            {quotes.items.map((quote) => (
+              <figure key={quote.text} className="py-5">
+                <blockquote className="font-serif text-lg leading-relaxed text-warm-800 md:text-xl">
+                  &ldquo;{quote.text}&rdquo;
+                </blockquote>
+                {quote.attribution && (
+                  <figcaption className="mt-2 text-sm text-warm-400">
+                    {quote.attribution}
+                    {quote.source && <span className="text-warm-300"> · {quote.source}</span>}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <footer className="border-t border-warm-200/70 py-12">
+          <a
+            href="/"
+            className="text-sm text-warm-400 hover:text-warm-700"
+          >
+            &larr; {intro.footer}
+          </a>
+        </footer>
+      </main>
 
       {open !== null && (
-        <Lightbox
-          items={films}
-          index={open}
-          onClose={() => setOpen(null)}
-          onStep={step}
-        />
+        <Lightbox items={films} index={open} onClose={() => setOpen(null)} onStep={step} />
       )}
     </div>
   );
