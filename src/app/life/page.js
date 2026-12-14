@@ -11,7 +11,7 @@ function SectionHeader({ title, children }) {
   return (
     <div className="mb-6">
       <div className="mb-4 h-px w-8 bg-accent" />
-      <h2 className="font-serif text-2xl text-warm-900 md:text-3xl">{title}.</h2>
+      <h2 className="font-medium text-2xl text-warm-900 md:text-3xl tracking-tight">{title}.</h2>
       {children}
     </div>
   );
@@ -116,7 +116,7 @@ function Lightbox({ items, index, onClose, onStep }) {
         )}
 
         <div className="mt-4">
-          <p className="font-serif text-2xl italic text-white">{item.place}</p>
+          <p className="font-medium text-2xl text-white tracking-tight">{item.place}</p>
           {item.note && (
             <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-white/50">
               {item.note}
@@ -153,7 +153,7 @@ export default function LifePage() {
 
       <main className="mx-auto max-w-3xl px-4">
         <header className="pb-10 pt-16 md:pt-24">
-          <h1 className="font-serif text-4xl tracking-tight text-warm-900 md:text-5xl">
+          <h1 className="font-medium text-4xl tracking-tight text-warm-900 md:text-5xl">
             {intro.title}
           </h1>
           <p className="mt-3 text-base text-warm-500 md:text-lg">{intro.kicker}.</p>
@@ -188,7 +188,7 @@ export default function LifePage() {
           <div className="divide-y divide-warm-200/70">
             {quotes.items.map((quote) => (
               <figure key={quote.text} className="py-5">
-                <blockquote className="font-serif text-lg leading-relaxed text-warm-800 md:text-xl">
+                <blockquote className="text-lg leading-relaxed text-warm-800 md:text-xl">
                   &ldquo;{quote.text}&rdquo;
                 </blockquote>
                 {quote.attribution && (

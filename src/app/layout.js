@@ -1,18 +1,10 @@
 import "./globals.css";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-serif",
 });
 
 export const metadata = {
@@ -40,7 +32,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${instrumentSerif.variable} ${inter.className}`}
+      className={`${inter.variable} ${inter.className}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
