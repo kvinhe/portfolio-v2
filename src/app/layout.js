@@ -1,10 +1,12 @@
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Newsreader } from "next/font/google";
 
-const inter = Inter({
+const newsreader = Newsreader({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-newsreader",
 });
 
 export const metadata = {
@@ -32,7 +34,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${inter.className}`}
+      className={`${newsreader.variable} ${newsreader.className}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

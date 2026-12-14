@@ -34,7 +34,7 @@ export default function Home() {
       <section id="home" className="px-4 pt-28 pb-10 md:pt-32">
         <div className="max-w-3xl mx-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <h1
-            className="text-4xl md:text-5xl font-medium text-warm-900 tracking-tight"
+            className="text-4xl md:text-5xl text-warm-900 tracking-[-0.01em]"
           >
             Kevin He
           </h1>
@@ -70,7 +70,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto">
           <div className="mb-6">
             <div className="w-8 h-px bg-accent mb-4" />
-            <h2 className="text-2xl md:text-3xl font-medium text-warm-900 tracking-tight">
+            <h2 className="text-2xl md:text-3xl text-warm-900 tracking-[-0.01em]">
               Experience.
             </h2>
           </div>

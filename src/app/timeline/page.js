@@ -47,7 +47,7 @@ export default function TimelinePage() {
       <div className="max-w-2xl mx-auto px-6 py-16 md:py-24">
         <div>
           <div className="w-8 h-px bg-accent mb-4" />
-          <h1 className="text-4xl md:text-5xl font-medium text-warm-900 tracking-tight mb-6">
+          <h1 className="text-4xl md:text-5xl text-warm-900 tracking-[-0.01em] mb-6">
             Timeline.
           </h1>
           <p className="text-lg text-warm-600 leading-relaxed">{intro}</p>
@@ -57,7 +57,7 @@ export default function TimelinePage() {
           {groups.map((group) => (
             <div key={group.year}>
               <div className="flex items-baseline gap-4 mb-3">
-                <h2 className="text-xl font-medium text-warm-900 tabular-nums tracking-tight">
+                <h2 className="text-xl text-warm-900 tabular-nums tracking-[-0.01em]">
                   {group.year}
                 </h2>
                 <div className="flex-1 h-px bg-warm-200/70" />

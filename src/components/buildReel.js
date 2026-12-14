@@ -102,7 +102,7 @@ export default function BuildReel({ eyebrow = "Building", title, clips }) {
               {eyebrow}
             </span>
           </div>
-          <h2 className="font-medium text-2xl tracking-tight text-warm-900 md:text-3xl">
+          <h2 className="text-2xl tracking-[-0.01em] text-warm-900 md:text-3xl">
             {title}
           </h2>
         </div>
@@ -177,11 +177,11 @@ export default function BuildReel({ eyebrow = "Building", title, clips }) {
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 p-4 md:p-6">
             <div className="flex min-w-0 items-baseline gap-3 md:gap-4">
-              <span className="font-medium text-3xl leading-none text-white/35 md:text-5xl tracking-tight">
+              <span className="text-3xl leading-none text-white/35 md:text-5xl tracking-[-0.01em]">
                 {pad(active + 1)}
               </span>
               <div className="min-w-0">
-                <p className="text-base font-medium text-white md:text-lg">
+                <p className="text-base text-white md:text-lg">
                   {clip.title}
                 </p>
                 {clip.caption && (
