@@ -21,7 +21,7 @@ function ListRow({
       className={`group block cursor-pointer ${compact ? "py-2.5" : "py-3"}`}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="flex items-center gap-1.5 text-base md:text-lg font-medium tracking-tight text-warm-800 transition-colors duration-300 group-hover:text-accent">
+        <h3 className="flex items-center gap-1.5 text-base md:text-lg font-medium tracking-tight text-warm-800 group-hover:text-accent">
           {logo && (
             <img
               src={logo}
@@ -33,7 +33,7 @@ function ListRow({
           {title}
           <ArrowUpRight
             size={16}
-            className="text-warm-300 opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:text-accent group-hover:opacity-100"
+            className="text-warm-300 opacity-0 group-hover:text-accent group-hover:opacity-100"
           />
         </h3>
         {dates && (
@@ -56,7 +56,7 @@ function ListRow({
       )}
 
       {details.length > 0 && (
-        <div className="mt-3 max-h-96 overflow-hidden opacity-100 transition-all duration-500 ease-out md:mt-0 md:max-h-0 md:opacity-0 md:group-hover:mt-3 md:group-hover:max-h-96 md:group-hover:opacity-100">
+        <div className="mt-3 max-h-96 overflow-hidden opacity-100 md:mt-0 md:max-h-0 md:opacity-0 md:group-hover:mt-3 md:group-hover:max-h-96 md:group-hover:opacity-100">
           <ul className="space-y-1.5">
             {details.map((item, i) => (
               <li

@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useState, useEffect } from "react";
 import { Menu, X, FileText } from "lucide-react";
 import ThemeToggle from "./themeToggle";
@@ -34,21 +35,21 @@ export default function MenuPortfolio() {
       </button>
 
       <div
-        className={`fixed inset-0 z-[60] bg-warm-900/20 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[60] bg-warm-900/20 backdrop-blur-sm ${
           open ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setOpen(false)}
       />
 
       <div
-        className={`fixed top-0 right-0 z-[70] h-full w-72 bg-warm-50 shadow-2xl transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 z-[70] h-full w-72 bg-warm-50 shadow-2xl ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex justify-end p-5">
           <button
             onClick={() => setOpen(false)}
-            className="p-2 text-warm-400 hover:text-warm-700 transition-colors"
+            className="p-2 text-warm-400 hover:text-warm-700"
             aria-label="Close menu"
           >
             <X size={20} />
@@ -62,7 +63,7 @@ export default function MenuPortfolio() {
                 <a
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="text-lg text-warm-600 hover:text-warm-900 transition-colors"
+                  className="text-lg text-warm-600 hover:text-warm-900"
                 >
                   {label}
                 </a>
@@ -72,7 +73,7 @@ export default function MenuPortfolio() {
               <a
                 href="https://drive.google.com/file/d/1JWfl8-4oR-525v0Jn7hS2tYlR8kE_zR9/view?usp=sharing"
                 target="_blank"
-                className="flex items-center gap-2 text-lg text-warm-600 hover:text-warm-900 transition-colors"
+                className="flex items-center gap-2 text-lg text-warm-600 hover:text-warm-900"
               >
                 <FileText size={18} />
                 Resume

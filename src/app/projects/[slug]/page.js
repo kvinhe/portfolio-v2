@@ -1,6 +1,5 @@
 'use client';
 
-import * as motion from 'motion/react-client';
 import { useParams } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import ThemeToggle from '../../components/themeToggle';
@@ -19,7 +18,7 @@ export default function ProjectPage() {
         <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between">
           <a
             href="/#projects"
-            className="text-sm text-warm-400 hover:text-warm-700 transition-colors duration-300"
+            className="text-sm text-warm-400 hover:text-warm-700"
           >
             &larr; projects
           </a>
@@ -29,11 +28,7 @@ export default function ProjectPage() {
 
       <div className="max-w-2xl mx-auto px-6 py-16 md:py-24">
         {project ? (
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <article>
             <div className="w-8 h-px bg-accent mb-4" />
             <p className="text-sm text-warm-400 tracking-wide mb-2">
               {project.dates}
@@ -137,18 +132,18 @@ export default function ProjectPage() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 text-warm-800 transition-colors duration-300 hover:text-accent cursor-pointer"
+                    className="group inline-flex items-center gap-1.5 text-warm-800 hover:text-accent cursor-pointer"
                   >
                     {label}
                     <ArrowUpRight
                       size={16}
-                      className="text-warm-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                      className="text-warm-300 group-hover:text-accent"
                     />
                   </a>
                 ))}
               </div>
             )}
-          </motion.article>
+          </article>
         ) : (
           <div>
             <div className="w-8 h-px bg-accent mb-4" />
@@ -157,12 +152,12 @@ export default function ProjectPage() {
             </h1>
             <a
               href="/#projects"
-              className="group inline-flex items-center gap-1.5 text-warm-800 transition-colors duration-300 hover:text-accent cursor-pointer"
+              className="group inline-flex items-center gap-1.5 text-warm-800 hover:text-accent cursor-pointer"
             >
               Back to the projects
               <ArrowUpRight
                 size={16}
-                className="text-warm-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                className="text-warm-300 group-hover:text-accent"
               />
             </a>
           </div>

@@ -3,16 +3,8 @@
 import Navbar from "./components/navbar";
 import { ArrowUpRight } from "lucide-react";
 import Menu from "./components/menu";
-import * as motion from "motion/react-client";
 import ListRow from "@/components/listRow";
 import ProjectsSection from "@/components/projectsSection";
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.5, delay },
-});
 
 function Divider() {
   return (
@@ -41,38 +33,26 @@ export default function Home() {
 
       <section id="home" className="px-4 pt-28 pb-10 md:pt-32">
         <div className="max-w-3xl mx-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+          <h1
             className="text-4xl md:text-5xl font-serif text-warm-900 tracking-tight"
           >
             Kevin He
-          </motion.h1>
-          <motion.a
+          </h1>
+          <a
             href="/life"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="group inline-flex flex-shrink-0 items-center gap-1 text-sm text-warm-500 transition-colors duration-300 hover:text-accent cursor-pointer"
+            className="group inline-flex flex-shrink-0 items-center gap-1 text-sm text-warm-500 hover:text-accent cursor-pointer"
           >
             Everything else
-            <ArrowUpRight
-              size={15}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </motion.a>
+            <ArrowUpRight size={15} />
+          </a>
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
+          <p
             className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-warm-600"
           >
             {headline}
-          </motion.p>
+          </p>
 
           <img
             src="/images/smile.jpg"
@@ -88,14 +68,14 @@ export default function Home() {
 
       <section id="experience" className="py-10 px-4 scroll-mt-24">
         <div className="max-w-3xl mx-auto">
-          <motion.div {...fadeUp()} className="mb-6">
+          <div className="mb-6">
             <div className="w-8 h-px bg-accent mb-4" />
             <h2 className="text-2xl md:text-3xl font-serif text-warm-900">
               Experience.
             </h2>
-          </motion.div>
+          </div>
           <div className="divide-y divide-warm-200/70">
-            <motion.div {...fadeUp(0)}>
+            <div>
               <ListRow
                 dates="Oct 2026 — Present"
                 logo="/images/logos/mecka_logo.png"
@@ -103,8 +83,8 @@ export default function Home() {
                 subtitle="Mecka"
                 link="https://www.mecka.ai/"
               />
-            </motion.div>
-            <motion.div {...fadeUp(0.06)}>
+            </div>
+            <div>
               <ListRow
                 dates="Jun — Oct 2026"
                 logo="/images/logos/AWL_logo.jpeg"
@@ -113,8 +93,8 @@ export default function Home() {
                 meta={["PCB bring-up", "Client representation"]}
                 link="https://www.awl-e.com/"
               />
-            </motion.div>
-            <motion.div {...fadeUp(0.12)}>
+            </div>
+            <div>
               <ListRow
                 dates="Sep — Dec 2025"
                 logo="/images/logos/autodesk_logo.jpg"
@@ -123,8 +103,8 @@ export default function Home() {
                 meta={["Python", "AWS", "Docker", "Multi-agent systems", "RAG"]}
                 link="https://www.autodesk.com/"
               />
-            </motion.div>
-            <motion.div {...fadeUp(0.18)}>
+            </div>
+            <div>
               <ListRow
                 dates="May — Aug 2025"
                 logo="/images/logos/sunlife_logo.png"
@@ -133,8 +113,8 @@ export default function Home() {
                 meta={["Swift", "SwiftUI", "TypeScript", "Angular", "Ionic"]}
                 link="https://www.sunlife.ca/en/"
               />
-            </motion.div>
-            <motion.div {...fadeUp(0.24)}>
+            </div>
+            <div>
               <ListRow
                 dates="May — Aug 2024"
                 logo="/images/logos/tedy_logo.png"
@@ -143,7 +123,7 @@ export default function Home() {
                 meta={["TypeScript", "Next.js", "PostgreSQL", "Retool"]}
                 link="https://www.tedy.app/?r=0"
               />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -156,16 +136,7 @@ export default function Home() {
 
       <section id="contact" className="py-10 px-4 scroll-mt-24">
         <div className="max-w-3xl mx-auto">
-          <motion.div {...fadeUp()} className="mb-6">
-            <div className="w-8 h-px bg-accent mb-4" />
-            <h2 className="text-2xl md:text-3xl font-serif text-warm-900">
-              Get in touch.
-            </h2>
-          </motion.div>
-          <motion.div
-            {...fadeUp(0.15)}
-            className="flex flex-wrap gap-x-8 gap-y-4"
-          >
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
             {socialLinks.map(({ url, label }) => {
               const external = url.startsWith("http");
               return (
@@ -174,17 +145,17 @@ export default function Home() {
                   href={url}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="group inline-flex items-center gap-1.5 text-base text-warm-600 transition-colors duration-300 hover:text-accent cursor-pointer"
+                  className="group inline-flex items-center gap-1.5 text-base text-warm-600 hover:text-accent cursor-pointer"
                 >
                   {label}
                   <ArrowUpRight
                     size={16}
-                    className="text-warm-300 opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:text-accent group-hover:opacity-100"
+                    className="text-warm-300 opacity-0 group-hover:text-accent group-hover:opacity-100"
                   />
                 </a>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

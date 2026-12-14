@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Maximize2, Pause, Play } from "lucide-react";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -133,9 +132,7 @@ export default function BuildReel({ eyebrow = "Building", title, clips }) {
               setDurations((prev) => prev.map((d, j) => (j === i ? duration : d)));
             }}
             aria-hidden={i !== active}
-            style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
-            className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[900ms] ${i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
-              }`}
+            className={`absolute inset-0 h-full w-full object-cover ${i === active ? "opacity-100" : "opacity-0"}`}
           />
         ))}
 
@@ -152,9 +149,6 @@ export default function BuildReel({ eyebrow = "Building", title, clips }) {
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3 md:p-4">
           <span className="inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/80 ring-1 ring-white/10 backdrop-blur-md">
             <span className="relative flex h-1.5 w-1.5">
-              {playing && inView && (
-                <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-75" />
-              )}
               <span className="relative h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
             <span className="tabular-nums">
@@ -165,38 +159,24 @@ export default function BuildReel({ eyebrow = "Building", title, clips }) {
             type="button"
             onClick={fullscreen}
             aria-label="Watch fullscreen"
-            className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full bg-black/30 text-white/80 opacity-0 ring-1 ring-white/10 backdrop-blur-md transition-opacity duration-300 hover:text-white focus-visible:opacity-100 group-hover:opacity-100 max-md:opacity-100"
+            className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full bg-black/30 text-white/80 ring-1 ring-white/10 backdrop-blur-md hover:text-white"
           >
             <Maximize2 size={14} />
           </button>
         </div>
 
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-          <AnimatePresence>
-            {!playing && (
-              <motion.span
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.1 }}
-                transition={{ duration: 0.3 }}
+          {!playing && (
+              <span
                 className="flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md"
               >
                 <Play size={22} className="translate-x-0.5" fill="currentColor" />
-              </motion.span>
+              </span>
             )}
-          </AnimatePresence>
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 p-4 md:p-6">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="flex min-w-0 items-baseline gap-3 md:gap-4"
-            >
+            <div className="flex min-w-0 items-baseline gap-3 md:gap-4">
               <span className="font-serif text-3xl leading-none text-white/35 md:text-5xl">
                 {pad(active + 1)}
               </span>
@@ -210,8 +190,7 @@ export default function BuildReel({ eyebrow = "Building", title, clips }) {
                   </p>
                 )}
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
 
           <div className="flex shrink-0 items-center gap-3">
             <span className="text-xs tabular-nums text-white/60">
@@ -238,7 +217,7 @@ export default function BuildReel({ eyebrow = "Building", title, clips }) {
             type="button"
             onClick={() => goTo(i)}
             aria-current={i === active ? "step" : undefined}
-            className={`group/chapter flex cursor-pointer flex-col gap-3 rounded-xl p-2 text-left transition-colors duration-300 hover:bg-warm-100 ${i === active ? "" : "opacity-60 hover:opacity-100"
+            className={`group/chapter flex cursor-pointer flex-col gap-3 rounded-xl p-2 text-left hover:bg-warm-100 ${i === active ? "" : "opacity-60 hover:opacity-100"
               }`}
           >
             <span className="relative h-[2px] w-full overflow-hidden rounded-full bg-warm-200">

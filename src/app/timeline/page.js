@@ -1,6 +1,5 @@
 "use client";
 
-import * as motion from "motion/react-client";
 import { ArrowUpRight } from "lucide-react";
 import ThemeToggle from "../components/themeToggle";
 import { timeline } from "@/data/timeline";
@@ -13,13 +12,6 @@ const resolveLink = (entry) => {
   if (entry.link) return { href: entry.link, external: true };
   return null;
 };
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.5, delay },
-});
 
 const intro = "Everything I've done, in order.";
 
@@ -44,7 +36,7 @@ export default function TimelinePage() {
         <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between">
           <a
             href="/"
-            className="text-sm text-warm-400 hover:text-warm-700 transition-colors duration-300"
+            className="text-sm text-warm-400 hover:text-warm-700"
           >
             &larr; back
           </a>
@@ -53,21 +45,17 @@ export default function TimelinePage() {
       </div>
 
       <div className="max-w-2xl mx-auto px-6 py-16 md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
           <div className="w-8 h-px bg-accent mb-4" />
           <h1 className="text-4xl md:text-5xl font-serif italic text-warm-900 tracking-tight mb-6">
             Timeline.
           </h1>
           <p className="text-lg text-warm-600 leading-relaxed">{intro}</p>
-        </motion.div>
+        </div>
 
         <div className="mt-14 space-y-12">
-          {groups.map((group, gi) => (
-            <motion.div key={group.year} {...fadeUp(gi * 0.05)}>
+          {groups.map((group) => (
+            <div key={group.year}>
               <div className="flex items-baseline gap-4 mb-3">
                 <h2 className="text-xl font-serif text-warm-900 tabular-nums">
                   {group.year}
@@ -113,11 +101,11 @@ export default function TimelinePage() {
                       className="group flex items-baseline gap-4 py-3 cursor-pointer"
                     >
                       {dateEl}
-                      <span className="flex flex-1 items-baseline gap-1.5 text-warm-700 leading-snug transition-colors duration-300 group-hover:text-accent">
+                      <span className="flex flex-1 items-baseline gap-1.5 text-warm-700 leading-snug group-hover:text-accent">
                         {entry.event}
                         <ArrowUpRight
                           size={14}
-                          className="flex-shrink-0 -translate-x-1 self-center text-warm-300 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:text-accent group-hover:opacity-100"
+                          className="flex-shrink-0 self-center text-warm-300 opacity-0 group-hover:text-accent group-hover:opacity-100"
                         />
                       </span>
                       {tagEl}
@@ -125,7 +113,7 @@ export default function TimelinePage() {
                   );
                 })}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

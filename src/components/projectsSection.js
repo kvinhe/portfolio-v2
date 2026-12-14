@@ -1,16 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import * as motion from "motion/react-client";
 import ListRow from "@/components/listRow";
 import { categories, projects } from "@/data/projects";
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.5, delay },
-});
 
 const rowLink = (project) =>
   project.links?.[0]?.href ?? `/projects/${project.slug}`;
@@ -22,11 +14,11 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="py-10 px-4 scroll-mt-24">
       <div className="max-w-3xl mx-auto">
-        <motion.div {...fadeUp()} className="mb-6">
+        <div className="mb-6">
           <div className="w-8 h-px bg-accent mb-4" />
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3">
             <h2 className="text-2xl md:text-3xl font-serif text-warm-900">
-              My Proudest Projects.
+              Projects.
             </h2>
             <div
               role="tablist"
@@ -42,7 +34,7 @@ export default function ProjectsSection() {
                     type="button"
                     aria-selected={selected}
                     onClick={() => setActive(key)}
-                    className={`relative pb-1 text-sm transition-colors duration-300 cursor-pointer ${
+                    className={`relative pb-1 text-sm cursor-pointer ${
                       selected
                         ? "text-warm-900"
                         : "text-warm-400 hover:text-warm-600"
@@ -50,8 +42,7 @@ export default function ProjectsSection() {
                   >
                     {label}
                     {selected && (
-                      <motion.span
-                        layoutId="project-tab-underline"
+                      <span
                         className="absolute inset-x-0 -bottom-px h-px bg-accent"
                       />
                     )}
@@ -60,14 +51,11 @@ export default function ProjectsSection() {
               })}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <div className="divide-y divide-warm-200/70">
-          {shown.map((project, i) => (
-            <motion.div
-              key={`${active}-${project.slug}`}
-              {...fadeUp(i * 0.05)}
-            >
+          {shown.map((project) => (
+            <div key={`${active}-${project.slug}`}>
               <ListRow
                 compact
                 logo={project.logo}
@@ -75,7 +63,7 @@ export default function ProjectsSection() {
                 dates={project.dates}
                 link={rowLink(project)}
               />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

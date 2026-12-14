@@ -26,7 +26,7 @@ export default function ThemeToggle({ className = "", showLabel = false }) {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`flex items-center gap-2 text-warm-700 transition-colors hover:text-warm-900 cursor-pointer ${className}`}
+      className={`flex items-center gap-2 text-warm-700 hover:text-warm-900 cursor-pointer ${className}`}
     >
 
       <span className="inline-flex h-5 w-5 items-center justify-center">

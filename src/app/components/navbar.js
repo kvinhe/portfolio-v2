@@ -11,7 +11,7 @@ const Navbar = () => {
             <a
               href="https://drive.google.com/file/d/1JWfl8-4oR-525v0Jn7hS2tYlR8kE_zR9/view?usp=sharing"
               target="_blank"
-              className="flex items-center gap-2 hover:text-warm-900 transition-colors"
+              className="flex items-center gap-2 hover:text-warm-900"
             >
               <FileText className="w-5 h-5" />
               <span>Resume</span>
