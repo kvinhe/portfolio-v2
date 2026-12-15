@@ -42,18 +42,28 @@ function Media({ item, onOpen, lead }) {
     });
   };
 
-  // Phones have no hover, so there videos play silently while they are on
-  // screen and pause once scrolled away.
+  // On computers, start buffering a video as it nears the screen so hovering
+  // plays it right away. Phones have no hover, so there videos play silently
+  // while they are on screen and pause once scrolled away.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || canHover()) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { threshold: 0.6 }
-    );
+    if (!video) return;
+    const observer = canHover()
+      ? new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            video.preload = "auto";
+            observer.disconnect();
+          },
+          { rootMargin: "400px 0px" }
+        )
+      : new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) video.play().catch(() => {});
+            else video.pause();
+          },
+          { threshold: 0.6 }
+        );
     observer.observe(video);
     return () => observer.disconnect();
   }, []);
