@@ -73,9 +73,7 @@ export const chapters = [
       poster: `${G}/video-CQ.jpg`,
       caption: "Chongqing",
     },
-    more: [
-      { type: "photo", src: `${G}/chongqing.jpg`, caption: "Chongqing" },
-    ],
+    more: [],
   },
   {
     title: "Hong Kong",
