@@ -13,6 +13,12 @@ export const chapters = [
     dates: "April 2026",
     line: "Our last trip together.",
     vlog: "https://www.youtube.com/watch?v=ILVDQxZ1UBc",
+    lead: {
+      type: "video",
+      src: "/videos/BaliShort.mp4",
+      poster: `${G}/video-BaliShort.jpg`,
+      caption: "Mount Batur",
+    },
     more: [
       { type: "photo", src: `${G}/bali-batur.jpg` },
       { type: "photo", src: `${G}/bali-beach-sunset.jpg` },
