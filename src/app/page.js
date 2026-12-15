@@ -69,7 +69,6 @@ export default function Home() {
             <div>
               <ListRow
                 compact
-                logo="/images/logos/mecka_logo.png"
                 title="Hardware Operations Intern"
                 link="https://www.mecka.ai/"
               />
@@ -77,7 +76,6 @@ export default function Home() {
             <div>
               <ListRow
                 compact
-                logo="/images/logos/AWL_logo.jpeg"
                 title="Systems Integration Engineer Intern"
                 link="https://www.awl-e.com/"
               />
@@ -85,7 +83,6 @@ export default function Home() {
             <div>
               <ListRow
                 compact
-                logo="/images/logos/autodesk_logo.jpg"
                 title="AI Software Developer Intern"
                 link="https://www.autodesk.com/"
               />
@@ -93,7 +90,6 @@ export default function Home() {
             <div>
               <ListRow
                 compact
-                logo="/images/logos/sunlife_logo.png"
                 title="Mobile Developer Intern"
                 link="https://www.sunlife.ca/en/"
               />
@@ -101,7 +97,6 @@ export default function Home() {
             <div>
               <ListRow
                 compact
-                logo="/images/logos/tedy_logo.png"
                 title="Software Developer Intern"
                 link="https://www.tedy.app/?r=0"
               />
