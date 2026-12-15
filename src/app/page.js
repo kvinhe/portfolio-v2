@@ -4,13 +4,13 @@ import Navbar from "./components/navbar";
 import { ArrowUpRight } from "lucide-react";
 import Menu from "./components/menu";
 import ListRow from "@/components/listRow";
-import Gallery from "@/components/gallery";
-import { gallery } from "@/data/gallery";
+import Chapters from "@/components/chapters";
+import { chapters } from "@/data/chapters";
 import { quotes } from "@/data/quotes";
 
 function Divider() {
   return (
-    <div className="max-w-5xl mx-auto px-4">
+    <div className="max-w-2xl mx-auto px-4">
       <div className="h-px bg-gradient-to-r from-transparent via-warm-200 to-transparent" />
     </div>
   );
@@ -33,25 +33,32 @@ export default function Home() {
       <Navbar />
       <Menu />
 
-      <section id="home" className="px-4 pt-28 pb-8 md:pt-32">
-        <div className="max-w-5xl mx-auto">
+      <section id="home" className="px-4 pt-28 pb-12 md:pt-32">
+        <div className="max-w-2xl mx-auto">
           <h1 className="text-4xl md:text-5xl text-warm-900">Kevin He</h1>
-          <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-warm-600">
-            {headline}
-          </p>
+          <p className="mt-4 text-base md:text-lg leading-relaxed text-warm-600">{headline}</p>
+          <img
+            src="/images/gallery/smile.jpg"
+            alt="Kevin He"
+            width={1449}
+            height={1449}
+            className="mt-10 block w-full rounded-md"
+          />
         </div>
       </section>
 
-      <section id="photos" className="px-4 pb-16 scroll-mt-24">
-        <div className="max-w-5xl mx-auto">
-          <Gallery items={gallery} />
+      <Divider />
+
+      <section id="photos" className="px-4 py-12 scroll-mt-24">
+        <div className="max-w-2xl mx-auto">
+          <Chapters chapters={chapters} />
         </div>
       </section>
 
       <Divider />
 
       <section id="experience" className="py-10 px-4 scroll-mt-24">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-2xl mx-auto">
           <div className="mb-6">
             <div className="w-8 h-px bg-accent mb-4" />
             <h2 className="text-2xl md:text-3xl text-warm-900">
@@ -106,7 +113,7 @@ export default function Home() {
       <Divider />
 
       <section id="quotes" className="py-10 px-4 scroll-mt-24">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-2xl mx-auto">
           <div className="mb-6">
             <div className="w-8 h-px bg-accent mb-4" />
             <h2 className="text-2xl md:text-3xl text-warm-900">Quotes.</h2>
@@ -130,7 +137,7 @@ export default function Home() {
       <Divider />
 
       <section id="contact" className="py-10 px-4 scroll-mt-24">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-2xl mx-auto">
           <div className="flex flex-wrap gap-x-8 gap-y-4">
             {socialLinks.map(({ url, label }) => {
               const external = url.startsWith("http");
