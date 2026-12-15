@@ -15,6 +15,8 @@ function Caption({ item, className = "" }) {
   );
 }
 
+const canHover = () => window.matchMedia("(hover: hover)").matches;
+
 function Media({ item, onOpen, lead }) {
   const videoRef = useRef(null);
   const isVideo = item.type === "video";
@@ -27,7 +29,7 @@ function Media({ item, onOpen, lead }) {
   // page once; until then the preview falls back to playing muted.
   const preview = (on) => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !canHover()) return;
     if (!on) {
       video.pause();
       return;
@@ -39,6 +41,22 @@ function Media({ item, onOpen, lead }) {
       video.play().catch(() => {});
     });
   };
+
+  // Phones have no hover, so there videos play silently while they are on
+  // screen and pause once scrolled away.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || canHover()) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <button
