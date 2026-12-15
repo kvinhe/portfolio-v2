@@ -77,50 +77,41 @@ export default function Home() {
           <div className="divide-y divide-warm-200/70">
             <div>
               <ListRow
-                dates="Oct 2026 — Present"
+                compact
                 logo="/images/logos/mecka_logo.png"
                 title="Hardware Operations Intern"
-                subtitle="Mecka"
                 link="https://www.mecka.ai/"
               />
             </div>
             <div>
               <ListRow
-                dates="Jun — Oct 2026"
+                compact
                 logo="/images/logos/AWL_logo.jpeg"
                 title="Systems Integration Engineer Intern"
-                subtitle="AWL-Electricity · Montreal, Canada"
-                meta={["PCB bring-up", "Client representation"]}
                 link="https://www.awl-e.com/"
               />
             </div>
             <div>
               <ListRow
-                dates="Sep — Dec 2025"
+                compact
                 logo="/images/logos/autodesk_logo.jpg"
                 title="AI Software Developer Intern"
-                subtitle="Autodesk · Montreal, Canada"
-                meta={["Python", "AWS", "Docker", "Multi-agent systems", "RAG"]}
                 link="https://www.autodesk.com/"
               />
             </div>
             <div>
               <ListRow
-                dates="May — Aug 2025"
+                compact
                 logo="/images/logos/sunlife_logo.png"
                 title="Mobile Developer Intern"
-                subtitle="Sun Life Financial · Montreal, Canada"
-                meta={["Swift", "SwiftUI", "TypeScript", "Angular", "Ionic"]}
                 link="https://www.sunlife.ca/en/"
               />
             </div>
             <div>
               <ListRow
-                dates="May — Aug 2024"
+                compact
                 logo="/images/logos/tedy_logo.png"
                 title="Software Developer Intern"
-                subtitle="Tedy · Montreal, Canada"
-                meta={["TypeScript", "Next.js", "PostgreSQL", "Retool"]}
                 link="https://www.tedy.app/?r=0"
               />
             </div>
