@@ -37,7 +37,7 @@ export default function TimelineEntryPage() {
                 <span className="text-warm-300"> · {entry.tag}</span>
               )}
             </p>
-            <h1 className="text-3xl md:text-4xl text-warm-900 tracking-[-0.01em] mb-8">
+            <h1 className="text-3xl md:text-4xl text-warm-900 mb-8">
               {entry.event}
             </h1>
 
@@ -102,7 +102,7 @@ export default function TimelineEntryPage() {
         ) : (
           <div>
             <div className="w-8 h-px bg-accent mb-4" />
-            <h1 className="text-3xl md:text-4xl text-warm-900 tracking-[-0.01em] mb-6">
+            <h1 className="text-3xl md:text-4xl text-warm-900 mb-6">
               Entry not found.
             </h1>
             <a

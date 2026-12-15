@@ -17,7 +17,7 @@ export default function ProjectsSection() {
         <div className="mb-6">
           <div className="w-8 h-px bg-accent mb-4" />
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3">
-            <h2 className="text-2xl md:text-3xl text-warm-900 tracking-[-0.01em]">
+            <h2 className="text-2xl md:text-3xl text-warm-900">
               Projects.
             </h2>
             <div

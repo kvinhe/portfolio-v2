@@ -21,7 +21,7 @@ function ListRow({
       className={`group block cursor-pointer ${compact ? "py-2.5" : "py-3"}`}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="flex items-center gap-1.5 text-base md:text-lg tracking-[-0.01em] text-warm-800 group-hover:text-accent">
+        <h3 className="flex items-center gap-1.5 text-base md:text-lg text-warm-800 group-hover:text-accent">
           {logo && (
             <img
               src={logo}

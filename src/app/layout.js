@@ -1,13 +1,4 @@
 import "./globals.css";
-import { Newsreader } from "next/font/google";
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  display: "swap",
-  variable: "--font-newsreader",
-});
 
 export const metadata = {
   title: "Kevin He",
@@ -34,7 +25,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${newsreader.className}`}
+      className="font-sans"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
