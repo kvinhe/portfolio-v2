@@ -14,8 +14,8 @@ export const chapters = [
     line: "Our last trip together.",
     vlog: "https://www.youtube.com/watch?v=ILVDQxZ1UBc",
     more: [
-      { type: "photo", src: `${G}/bali-1.jpg` },
-      { type: "photo", src: `${G}/bali-beach.jpg` },
+      { type: "photo", src: `${G}/bali-batur.jpg` },
+      { type: "photo", src: `${G}/bali-beach-sunset.jpg` },
     ],
   },
   {

@@ -98,7 +98,7 @@ export const timeline = [
     dateISO: "2026-04-20",
     event: "Explored Bali, Indonesia 🇮🇩",
     tag: "Travel",
-    images: ["/images/Life/DSC00494.jpeg", "/images/Life/DSC00502.jpeg"],
+    images: ["/images/gallery/bali-batur.jpg", "/images/gallery/bali-beach-sunset.jpg"],
   },
   {
     slug: "kuala-lumpur",
