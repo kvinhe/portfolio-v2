@@ -205,7 +205,8 @@ function Chapter({ chapter }) {
       )}
 
       {photos.length > 0 && (
-        <Row columns={Math.min(photos.length, 4)}>
+        // At least two columns, so a lone portrait photo doesn't fill the width.
+        <Row columns={Math.max(2, Math.min(photos.length, 4))}>
           {photos.map(({ item, index }) => (
             <Media key={item.src} item={item} onOpen={() => setOpen(index)} />
           ))}

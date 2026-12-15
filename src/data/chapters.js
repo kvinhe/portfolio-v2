@@ -19,6 +19,16 @@ export const chapters = [
     ],
   },
   {
+    title: "Shenzhen",
+    dates: "February & November 2026",
+    line: "Two trips across the border.",
+    more: [
+      { type: "photo", src: `${G}/shenzhen-skyline.jpg` },
+      { type: "photo", src: `${G}/shenzhen-street.jpg` },
+      { type: "photo", src: `${G}/shenzhen-lounge.jpg` },
+    ],
+  },
+  {
     title: "Southeast Asia",
     dates: "January — March 2026",
     line: "Bangkok, Hanoi, Saigon, Kuala Lumpur, Singapore, and the Hà Giang Loop.",
@@ -48,9 +58,8 @@ export const chapters = [
     ],
   },
   {
-    title: "China",
+    title: "Chongqing",
     dates: "January 2026",
-    line: "Chongqing and Shenzhen.",
     vlog: "https://www.youtube.com/watch?v=biLJelWQ-AQ",
     lead: {
       type: "video",
@@ -60,7 +69,6 @@ export const chapters = [
     },
     more: [
       { type: "photo", src: `${G}/chongqing.jpg`, caption: "Chongqing" },
-      { type: "photo", src: `${G}/shenzhen.jpg`, caption: "Shenzhen" },
     ],
   },
   {
