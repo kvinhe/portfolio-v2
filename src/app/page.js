@@ -6,7 +6,6 @@ import Menu from "./components/menu";
 import ListRow from "@/components/listRow";
 import Chapters from "@/components/chapters";
 import { chapters } from "@/data/chapters";
-import { quotes } from "@/data/quotes";
 
 function Divider() {
   return (
@@ -18,21 +17,6 @@ function Divider() {
 
 const headline =
   "Current focus: robotics!";
-
-// Consecutive quotes from the same person are shown as one chat group.
-const quoteGroups = quotes.reduce((groups, quote) => {
-  const last = groups[groups.length - 1];
-  if (last && last[0].attribution === quote.attribution) last.push(quote);
-  else groups.push([quote]);
-  return groups;
-}, []);
-
-const initials = (name) =>
-  name
-    .split(" ")
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join("");
 
 const socialLinks = [
   { url: "https://www.linkedin.com/in/kvinhe/", label: "LinkedIn" },
@@ -126,49 +110,6 @@ export default function Home() {
                 link="https://www.tedy.app/?r=0"
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      <Divider />
-
-      <section id="quotes" className="py-10 px-4 scroll-mt-24">
-        <div className="max-w-2xl mx-auto">
-          <div className="mb-6">
-            <div className="w-8 h-px bg-accent mb-4" />
-            <h2 className="text-2xl md:text-3xl text-warm-900">Quotes.</h2>
-          </div>
-          <div className="space-y-6">
-            {quoteGroups.map((group) => (
-              <figure key={group[0].text} className="flex items-end gap-3">
-                <span
-                  aria-hidden
-                  className="mb-6 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-warm-200 text-xs text-warm-600"
-                >
-                  {initials(group[0].attribution)}
-                </span>
-                <div className="min-w-0">
-                  <figcaption className="mb-1 ml-3 text-xs text-warm-400">
-                    {group[0].attribution}
-                  </figcaption>
-                  <div className="space-y-1">
-                    {group.map((quote, i) => (
-                      <blockquote
-                        key={quote.text}
-                        className={`w-fit max-w-md rounded-3xl bg-warm-100 px-4 py-2.5 leading-relaxed text-warm-800 ${
-                          i === group.length - 1 ? "rounded-bl-md" : ""
-                        }`}
-                      >
-                        {quote.text}
-                      </blockquote>
-                    ))}
-                  </div>
-                  <p className="mt-1 ml-3 h-5 text-xs text-warm-300">
-                    {group.find((q) => q.source)?.source}
-                  </p>
-                </div>
-              </figure>
-            ))}
           </div>
         </div>
       </section>
