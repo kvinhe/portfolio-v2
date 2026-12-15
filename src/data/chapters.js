@@ -75,10 +75,12 @@ export const chapters = [
     title: "Hong Kong",
     dates: "December 2025 — May 2026",
     line: "Home base for exchange.",
-    lead: { type: "photo", src: `${G}/ma-on-shan.jpg`, caption: "Ma On Shan" },
-    more: [
-      { type: "photo", src: `${G}/hong-kong.jpg` },
-      { type: "photo", src: `${G}/hong-kong-2.jpg` },
-    ],
+    lead: {
+      type: "video",
+      src: "/videos/Passed.mp4",
+      poster: `${G}/video-Passed.jpg`,
+      caption: "Passed",
+    },
+    more: [],
   },
 ];
