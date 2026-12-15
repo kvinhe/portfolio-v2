@@ -4,7 +4,6 @@ import Navbar from "./components/navbar";
 import { ArrowUpRight } from "lucide-react";
 import Menu from "./components/menu";
 import ListRow from "@/components/listRow";
-import ProjectsSection from "@/components/projectsSection";
 
 function Divider() {
   return (
@@ -118,10 +117,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <Divider />
-
-      <ProjectsSection />
 
       <Divider />
 
