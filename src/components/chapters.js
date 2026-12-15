@@ -22,12 +22,22 @@ function Media({ item, onOpen, lead }) {
   const ratio = isVideo ? "aspect-video" : lead ? "aspect-[3/2]" : "aspect-[4/5]";
   const shape = `block w-full rounded-md bg-warm-100 object-cover ${ratio}`;
 
-  // Videos play silently while hovered and pause when the cursor leaves.
+  // Videos play with sound while hovered and pause when the cursor leaves.
+  // Browsers only allow sound after the visitor has clicked or tapped the
+  // page once; until then the preview falls back to playing muted.
   const preview = (on) => {
     const video = videoRef.current;
     if (!video) return;
-    if (on) video.play().catch(() => {});
-    else video.pause();
+    if (!on) {
+      video.pause();
+      return;
+    }
+    video.muted = false;
+    video.play().catch(() => {
+      if (!videoRef.current || videoRef.current !== video) return;
+      video.muted = true;
+      video.play().catch(() => {});
+    });
   };
 
   return (
