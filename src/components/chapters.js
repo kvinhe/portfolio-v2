@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 
 const still = (item) => (item.type === "photo" ? item.src : item.poster);
@@ -16,22 +16,50 @@ function Caption({ item, className = "" }) {
 }
 
 function Media({ item, onOpen, lead }) {
+  const videoRef = useRef(null);
+  const isVideo = item.type === "video";
+  // Videos keep their widescreen shape; photos are cropped to a common frame.
+  const ratio = isVideo ? "aspect-video" : lead ? "aspect-[3/2]" : "aspect-[4/5]";
+  const shape = `block w-full rounded-md bg-warm-100 object-cover ${ratio}`;
+
+  // Videos play silently while hovered and pause when the cursor leaves.
+  const preview = (on) => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (on) video.play().catch(() => {});
+    else video.pause();
+  };
+
   return (
     <button
       type="button"
       onClick={onOpen}
+      onMouseEnter={isVideo ? () => preview(true) : undefined}
+      onMouseLeave={isVideo ? () => preview(false) : undefined}
       aria-label={item.caption ? `Open ${item.caption}` : "Open photo"}
       className="group block w-full cursor-pointer text-left"
     >
-      <img
-        src={still(item)}
-        alt={item.caption ?? ""}
-        loading="lazy"
-        decoding="async"
-        className={`block w-full rounded-md bg-warm-100 object-cover ${
-          lead ? "aspect-[3/2]" : "aspect-[4/5]"
-        }`}
-      />
+      {isVideo ? (
+        <video
+          ref={videoRef}
+          src={item.src}
+          poster={item.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden
+          className={shape}
+        />
+      ) : (
+        <img
+          src={still(item)}
+          alt={item.caption ?? ""}
+          loading="lazy"
+          decoding="async"
+          className={shape}
+        />
+      )}
       <Caption item={item} className="mt-2 group-hover:text-warm-900" />
     </button>
   );
@@ -90,8 +118,23 @@ function Viewer({ items, index, onClose, onStep }) {
   );
 }
 
+function Row({ columns, children }) {
+  return (
+    <div
+      className="mt-4 grid items-start gap-3"
+      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+    >
+      {children}
+    </div>
+  );
+}
+
 function Chapter({ chapter }) {
   const items = [chapter.lead, ...chapter.more];
+  // Supporting shots: photos on one row, videos (widescreen) on the next.
+  const more = chapter.more.map((item, i) => ({ item, index: i + 1 }));
+  const photos = more.filter(({ item }) => item.type !== "video");
+  const videos = more.filter(({ item }) => item.type === "video");
   const [open, setOpen] = useState(null);
 
   const step = useCallback(
@@ -120,15 +163,20 @@ function Chapter({ chapter }) {
         <Media item={chapter.lead} lead onOpen={() => setOpen(0)} />
       </div>
 
-      {chapter.more.length > 0 && (
-        <div
-          className="mt-4 grid items-start gap-3"
-          style={{ gridTemplateColumns: `repeat(${Math.min(chapter.more.length, 3)}, minmax(0, 1fr))` }}
-        >
-          {chapter.more.map((item, i) => (
-            <Media key={item.src} item={item} onOpen={() => setOpen(i + 1)} />
+      {photos.length > 0 && (
+        <Row columns={Math.min(photos.length, 4)}>
+          {photos.map(({ item, index }) => (
+            <Media key={item.src} item={item} onOpen={() => setOpen(index)} />
           ))}
-        </div>
+        </Row>
+      )}
+
+      {videos.length > 0 && (
+        <Row columns={Math.min(videos.length, 2)}>
+          {videos.map(({ item, index }) => (
+            <Media key={item.src} item={item} onOpen={() => setOpen(index)} />
+          ))}
+        </Row>
       )}
 
       {open !== null && (
