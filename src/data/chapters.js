@@ -74,21 +74,4 @@ export const chapters = [
       { type: "photo", src: `${G}/hong-kong-2.jpg` },
     ],
   },
-  {
-    title: "Valcartier",
-    dates: "Summer 2022",
-    line: "Summer training camp with the cadets.",
-    lead: { type: "photo", src: `${G}/cadets-3.jpg` },
-    more: [
-      { type: "photo", src: `${G}/cadets.jpg` },
-      { type: "photo", src: `${G}/cadets-2.jpg` },
-    ],
-  },
-  {
-    title: "Spain",
-    dates: "February 2020",
-    line: "School trip.",
-    lead: { type: "photo", src: `${G}/spain-2.jpg` },
-    more: [{ type: "photo", src: `${G}/spain.jpg` }],
-  },
 ];
