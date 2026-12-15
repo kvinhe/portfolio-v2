@@ -1,5 +1,5 @@
 // Chapters shown on the homepage, newest first.
-// Each has one lead item (shown large) and a few supporting items (shown small).
+// Each has an optional lead item (shown large) and a few supporting items (shown small).
 // Media: { type: "photo" | "video", src, poster?, caption? }
 //   photo – src is the image
 //   video – src is a local .mp4, poster is the still shown on the page
@@ -13,7 +13,6 @@ export const chapters = [
     dates: "April 2026",
     line: "Our last trip together.",
     vlog: "https://www.youtube.com/watch?v=ILVDQxZ1UBc",
-    lead: { type: "photo", src: `${G}/bali-2.jpg` },
     more: [
       { type: "photo", src: `${G}/bali-1.jpg` },
       { type: "photo", src: `${G}/bali-beach.jpg` },

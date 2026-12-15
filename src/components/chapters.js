@@ -121,7 +121,7 @@ function Viewer({ items, index, onClose, onStep }) {
 function Row({ columns, children }) {
   return (
     <div
-      className="mt-4 grid items-start gap-3"
+      className="mt-4 grid items-start gap-3 first-of-type:mt-6"
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
     >
       {children}
@@ -130,9 +130,10 @@ function Row({ columns, children }) {
 }
 
 function Chapter({ chapter }) {
-  const items = [chapter.lead, ...chapter.more];
+  const items = chapter.lead ? [chapter.lead, ...chapter.more] : chapter.more;
   // Supporting shots: photos on one row, videos (widescreen) on the next.
-  const more = chapter.more.map((item, i) => ({ item, index: i + 1 }));
+  const offset = chapter.lead ? 1 : 0;
+  const more = chapter.more.map((item, i) => ({ item, index: i + offset }));
   const photos = more.filter(({ item }) => item.type !== "video");
   const videos = more.filter(({ item }) => item.type === "video");
   const [open, setOpen] = useState(null);
@@ -159,9 +160,11 @@ function Chapter({ chapter }) {
         </a>
       )}
 
-      <div className="mt-6">
-        <Media item={chapter.lead} lead onOpen={() => setOpen(0)} />
-      </div>
+      {chapter.lead && (
+        <div className="mt-6">
+          <Media item={chapter.lead} lead onOpen={() => setOpen(0)} />
+        </div>
+      )}
 
       {photos.length > 0 && (
         <Row columns={Math.min(photos.length, 4)}>
