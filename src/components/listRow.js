@@ -4,6 +4,7 @@ function ListRow({
   dates,
   logo,
   title,
+  company,
   subtitle,
   blurb,
   meta = [],
@@ -30,7 +31,10 @@ function ListRow({
               className="h-[1em] w-[1em] flex-shrink-0 rounded-[3px] object-contain"
             />
           )}
-          {title}
+          <span>
+            {title}
+            {company && <span className="text-warm-400"> · {company}</span>}
+          </span>
           <ArrowUpRight
             size={16}
             className="text-warm-300 opacity-0 group-hover:text-accent group-hover:opacity-100"

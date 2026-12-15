@@ -70,6 +70,8 @@ export default function Home() {
               <ListRow
                 compact
                 title="Hardware Operations Intern"
+                company="Mecka"
+                dates="Oct 2026 — Present"
                 link="https://www.mecka.ai/"
               />
             </div>
@@ -77,6 +79,8 @@ export default function Home() {
               <ListRow
                 compact
                 title="Systems Integration Engineer Intern"
+                company="AWL-Electricity"
+                dates="Jun — Oct 2026"
                 link="https://www.awl-e.com/"
               />
             </div>
@@ -84,6 +88,8 @@ export default function Home() {
               <ListRow
                 compact
                 title="AI Software Developer Intern"
+                company="Autodesk"
+                dates="Sep — Dec 2025"
                 link="https://www.autodesk.com/"
               />
             </div>
@@ -91,6 +97,8 @@ export default function Home() {
               <ListRow
                 compact
                 title="Mobile Developer Intern"
+                company="Sun Life"
+                dates="May — Aug 2025"
                 link="https://www.sunlife.ca/en/"
               />
             </div>
@@ -98,6 +106,8 @@ export default function Home() {
               <ListRow
                 compact
                 title="Software Developer Intern"
+                company="Tedy"
+                dates="May — Aug 2024"
                 link="https://www.tedy.app/?r=0"
               />
             </div>
