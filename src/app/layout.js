@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className="font-sans"
+      className="font-sans antialiased"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
