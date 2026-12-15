@@ -3,7 +3,6 @@
 import Navbar from "./components/navbar";
 import { ArrowUpRight } from "lucide-react";
 import Menu from "./components/menu";
-import ListRow from "@/components/listRow";
 import Chapters from "@/components/chapters";
 import { chapters } from "@/data/chapters";
 
@@ -51,66 +50,6 @@ export default function Home() {
       <section id="photos" className="px-4 py-12 scroll-mt-24">
         <div className="max-w-2xl mx-auto">
           <Chapters chapters={chapters} />
-        </div>
-      </section>
-
-      <Divider />
-
-      <section id="experience" className="py-10 px-4 scroll-mt-24">
-        <div className="max-w-2xl mx-auto">
-          <div className="mb-6">
-            <div className="w-8 h-px bg-accent mb-4" />
-            <h2 className="text-2xl md:text-3xl text-warm-900">
-              Experience.
-            </h2>
-          </div>
-          <div className="divide-y divide-warm-200/70">
-            <div>
-              <ListRow
-                compact
-                title="Hardware Operations Intern"
-                company="Mecka"
-                dates="Oct 2026 — Present"
-                link="https://www.mecka.ai/"
-              />
-            </div>
-            <div>
-              <ListRow
-                compact
-                title="Systems Integration Engineer Intern"
-                company="AWL-Electricity"
-                dates="Jun — Oct 2026"
-                link="https://www.awl-e.com/"
-              />
-            </div>
-            <div>
-              <ListRow
-                compact
-                title="AI Software Developer Intern"
-                company="Autodesk"
-                dates="Sep — Dec 2025"
-                link="https://www.autodesk.com/"
-              />
-            </div>
-            <div>
-              <ListRow
-                compact
-                title="Mobile Developer Intern"
-                company="Sun Life"
-                dates="May — Aug 2025"
-                link="https://www.sunlife.ca/en/"
-              />
-            </div>
-            <div>
-              <ListRow
-                compact
-                title="Software Developer Intern"
-                company="Tedy"
-                dates="May — Aug 2024"
-                link="https://www.tedy.app/?r=0"
-              />
-            </div>
-          </div>
         </div>
       </section>
 
