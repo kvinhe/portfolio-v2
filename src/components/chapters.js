@@ -42,21 +42,40 @@ function Media({ item, onOpen, lead }) {
     });
   };
 
-  // On computers, start buffering a video as it nears the screen so hovering
-  // plays it right away. Phones have no hover, so there videos play silently
-  // while they are on screen and pause once scrolled away.
+  // The poster sits on top of the video as an image until the video has
+  // actually drawn a frame. Otherwise phones flash an empty box (and then a
+  // different frame) between hiding the poster and starting playback.
+  const [started, setStarted] = useState(false);
+
+  // Start buffering a video as it nears the screen so it can play right away.
+  // On computers it plays while hovered; phones have no hover, so there videos
+  // play silently while they are on screen and pause once scrolled away.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const observer = canHover()
-      ? new IntersectionObserver(
-          ([entry]) => {
-            if (!entry.isIntersecting) return;
-            video.preload = "auto";
-            observer.disconnect();
-          },
-          { rootMargin: "400px 0px" }
-        )
+
+    const onPlaying = () => {
+      if (video.requestVideoFrameCallback) {
+        video.requestVideoFrameCallback(() => setStarted(true));
+      } else if (video.currentTime > 0) {
+        setStarted(true);
+      }
+    };
+    video.addEventListener("playing", onPlaying);
+    video.addEventListener("timeupdate", onPlaying);
+
+    const buffer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        video.preload = "auto";
+        buffer.disconnect();
+      },
+      { rootMargin: "400px 0px" }
+    );
+    buffer.observe(video);
+
+    const autoplay = canHover()
+      ? null
       : new IntersectionObserver(
           ([entry]) => {
             if (entry.isIntersecting) video.play().catch(() => {});
@@ -64,8 +83,14 @@ function Media({ item, onOpen, lead }) {
           },
           { threshold: 0.6 }
         );
-    observer.observe(video);
-    return () => observer.disconnect();
+    autoplay?.observe(video);
+
+    return () => {
+      video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("timeupdate", onPlaying);
+      buffer.disconnect();
+      autoplay?.disconnect();
+    };
   }, []);
 
   return (
@@ -78,17 +103,27 @@ function Media({ item, onOpen, lead }) {
       className="group block w-full cursor-pointer text-left"
     >
       {isVideo ? (
-        <video
-          ref={videoRef}
-          src={item.src}
-          poster={item.poster}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden
-          className={shape}
-        />
+        <div className={`relative overflow-hidden ${shape}`}>
+          <video
+            ref={videoRef}
+            src={item.src}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <img
+            src={item.poster}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+              started ? "opacity-0" : "opacity-100"
+            }`}
+          />
+        </div>
       ) : (
         <img
           src={still(item)}
