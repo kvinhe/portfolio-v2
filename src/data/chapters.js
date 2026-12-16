@@ -3,7 +3,7 @@
 // Media: { type: "photo" | "video", src, poster?, caption? }
 //   photo – src is the image
 //   video – src is a local .mp4, poster is the still shown on the page
-// vlog (optional): a YouTube link shown as "Watch the vlog" under the line.
+// vlog (optional): a YouTube link shown as "Watch the vlog" under the title.
 
 const G = "/images/gallery";
 
@@ -11,7 +11,6 @@ export const chapters = [
   {
     title: "Bali",
     dates: "April 2026",
-    line: "Our last trip together.",
     vlog: "https://www.youtube.com/watch?v=ILVDQxZ1UBc",
     lead: {
       type: "video",
@@ -27,7 +26,6 @@ export const chapters = [
   {
     title: "Shenzhen",
     dates: "February & November 2026",
-    line: "Two trips across the border.",
     more: [
       { type: "photo", src: `${G}/shenzhen-skyline.jpg` },
       { type: "photo", src: `${G}/shenzhen-street.jpg` },
@@ -37,7 +35,6 @@ export const chapters = [
   {
     title: "Southeast Asia",
     dates: "January — March 2026",
-    line: "Bangkok, Hanoi, Saigon, Kuala Lumpur, Singapore, and the Hà Giang Loop.",
     lead: {
       type: "video",
       src: "/videos/HaGiangLoop.mp4",
@@ -78,7 +75,6 @@ export const chapters = [
   {
     title: "Hong Kong",
     dates: "December 2025 — May 2026",
-    line: "Home base for exchange.",
     lead: {
       type: "video",
       src: "/videos/Passed.mp4",

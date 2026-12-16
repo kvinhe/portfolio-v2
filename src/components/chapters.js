@@ -220,7 +220,6 @@ function Chapter({ chapter }) {
     <article className="py-12 first:pt-0">
       <p className="text-sm text-warm-400">{chapter.dates}</p>
       <h2 className="mt-1 text-2xl md:text-3xl text-warm-900">{chapter.title}</h2>
-      {chapter.line && <p className="mt-2 leading-relaxed text-warm-600">{chapter.line}</p>}
       {chapter.vlog && (
         <a
           href={chapter.vlog}
