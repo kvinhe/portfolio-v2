@@ -2,7 +2,6 @@
 
 import Navbar from "./components/navbar";
 import { ArrowUpRight } from "lucide-react";
-import Menu from "./components/menu";
 import Chapters from "@/components/chapters";
 import { chapters } from "@/data/chapters";
 
@@ -18,6 +17,10 @@ const headline =
   "Current focus: robotics!";
 
 const socialLinks = [
+  {
+    url: "https://drive.google.com/file/d/1JWfl8-4oR-525v0Jn7hS2tYlR8kE_zR9/view?usp=sharing",
+    label: "Resume",
+  },
   { url: "https://www.linkedin.com/in/kvinhe/", label: "LinkedIn" },
   { url: "https://github.com/kvinhe", label: "GitHub" },
   { url: "mailto:kvn.04he@gmail.com", label: "Email" },
@@ -29,9 +32,8 @@ export default function Home() {
   return (
     <div className="bg-warm-50 min-h-screen">
       <Navbar />
-      <Menu />
 
-      <section id="home" className="px-4 pt-28 pb-12 md:pt-32">
+      <section id="home" className="px-4 pt-16 pb-12 md:pt-32">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-4xl md:text-5xl text-warm-900">Kevin He</h1>
           <p className="mt-4 text-base md:text-lg leading-relaxed text-warm-600">{headline}</p>
