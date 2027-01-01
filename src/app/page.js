@@ -13,9 +13,6 @@ function Divider() {
   );
 }
 
-const headline =
-  "Current focus: robotics!";
-
 const socialLinks = [
   {
     url: "https://drive.google.com/file/d/1JWfl8-4oR-525v0Jn7hS2tYlR8kE_zR9/view?usp=sharing",
@@ -36,7 +33,6 @@ export default function Home() {
       <section id="home" className="px-4 pt-16 pb-12 md:pt-32">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-4xl md:text-5xl text-warm-900">Kevin He</h1>
-          <p className="mt-4 text-base md:text-lg leading-relaxed text-warm-600">{headline}</p>
           <img
             src="/images/gallery/smile.jpg"
             alt="Kevin He"
