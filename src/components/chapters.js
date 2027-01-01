@@ -15,8 +15,6 @@ function Caption({ item, className = "" }) {
   );
 }
 
-const canHover = () => window.matchMedia("(hover: hover)").matches;
-
 function Media({ item, onOpen, lead }) {
   const videoRef = useRef(null);
   const isVideo = item.type === "video";
@@ -24,32 +22,13 @@ function Media({ item, onOpen, lead }) {
   const ratio = isVideo ? "aspect-video" : lead ? "aspect-[3/2]" : "aspect-[4/5]";
   const shape = `block w-full rounded-md bg-warm-100 object-cover ${ratio}`;
 
-  // Videos play with sound while hovered and pause when the cursor leaves.
-  // Browsers only allow sound after the visitor has clicked or tapped the
-  // page once; until then the preview falls back to playing muted.
-  const preview = (on) => {
-    const video = videoRef.current;
-    if (!video || !canHover()) return;
-    if (!on) {
-      video.pause();
-      return;
-    }
-    video.muted = false;
-    video.play().catch(() => {
-      if (!videoRef.current || videoRef.current !== video) return;
-      video.muted = true;
-      video.play().catch(() => {});
-    });
-  };
-
   // The poster sits on top of the video as an image until the video has
   // actually drawn a frame. Otherwise phones flash an empty box (and then a
   // different frame) between hiding the poster and starting playback.
   const [started, setStarted] = useState(false);
 
-  // Start buffering a video as it nears the screen so it can play right away.
-  // On computers it plays while hovered; phones have no hover, so there videos
-  // play silently while they are on screen and pause once scrolled away.
+  // Start buffering a video as it nears the screen so it can play right away,
+  // then play it silently while it is on screen and pause once scrolled away.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -74,22 +53,20 @@ function Media({ item, onOpen, lead }) {
     );
     buffer.observe(video);
 
-    const autoplay = canHover()
-      ? null
-      : new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) video.play().catch(() => {});
-            else video.pause();
-          },
-          { threshold: 0.6 }
-        );
-    autoplay?.observe(video);
+    const autoplay = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.6 }
+    );
+    autoplay.observe(video);
 
     return () => {
       video.removeEventListener("playing", onPlaying);
       video.removeEventListener("timeupdate", onPlaying);
       buffer.disconnect();
-      autoplay?.disconnect();
+      autoplay.disconnect();
     };
   }, []);
 
@@ -97,8 +74,6 @@ function Media({ item, onOpen, lead }) {
     <button
       type="button"
       onClick={onOpen}
-      onMouseEnter={isVideo ? () => preview(true) : undefined}
-      onMouseLeave={isVideo ? () => preview(false) : undefined}
       aria-label={item.caption ? `Open ${item.caption}` : "Open photo"}
       className="group block w-full cursor-pointer text-left"
     >
